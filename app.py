@@ -42,12 +42,12 @@ def out_band(mv):
 
 
 def ratio_band(r):
-    """Load ratio: <3 red, 3-10 yellow, >10 green."""
-    if r < 3:
-        return RED, "heavy load"
+    """Load ratio: <5 red (low), 5-10 yellow (moderate), >10 green (good)."""
+    if r < 5:
+        return RED, "low"
     if r <= 10:
         return YELLOW, "moderate"
-    return GREEN, "light load"
+    return GREEN, "good"
 
 
 def calc(mv, rc, rl, mode, value):
@@ -139,7 +139,7 @@ def legend():
         "**Output voltage** "
         + chip("below 3 mV", GREY) + chip("3 to 5 mV", GREEN) + chip("5 to 8 mV", YELLOW) + chip("above 8 mV", RED)
         + "&nbsp;&nbsp;&nbsp;**Load ratio** "
-        + chip("below 3", RED) + chip("3 to 10", YELLOW) + chip("above 10", GREEN),
+        + chip("below 5 low", RED) + chip("5 to 10 moderate", YELLOW) + chip("above 10 good", GREEN),
         unsafe_allow_html=True,
     )
 
