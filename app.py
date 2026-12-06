@@ -191,7 +191,7 @@ def main():
 - Setting gain solves the equation for `n` and uses the lower solution (least load on the cartridge).
   Gain has a ceiling of `√(RL / 4Rc)`.
 - Ideal transformer: no winding resistance, leakage inductance, cartridge inductance or cable
-  capacitance. Treat it as a midband calculation.
+  capacitance. Treat it as a midband calculation, it does mot guarenteed flat frequency response, for best response use SUT tap closest to cartridge internal resistence.
 """
         )
 
